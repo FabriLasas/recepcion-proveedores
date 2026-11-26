@@ -1,0 +1,11 @@
+# Configuración mínima del proyecto Supabase (CLI local).
+# Las migraciones viven en supabase/migrations/NNN_*.sql.
+project_id = "recepcion-proveedores"
+
+[db]
+major_version = 17
+
+# La función notificar la llaman los triggers de la base (pg_net) sin JWT de usuario: la protege un secreto
+# compartido (avisos_secreto en Vault), no la verificación de JWT de Supabase.
+[functions.notificar]
+verify_jwt = false

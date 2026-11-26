@@ -1,0 +1,15 @@
+{
+  "name": "recepcion-proveedores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recepción de Proveedores: base de datos Supabase y app Android",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5"
+  }
+}

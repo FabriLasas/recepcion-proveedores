@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Color del ícono chico de los avisos (primary-600 de la app). -->
+    <color name="notificacion">#B3261E</color>
+</resources>

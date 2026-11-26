@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícono chico de los avisos: una caja con una tilde, monocromo (Android solo usa el canal alfa). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2 L21,6.5 L21,17.5 L12,22 L3,17.5 L3,6.5 Z M12,4.24 L6.24,7.1 L12,9.97 L17.76,7.1 Z M5,8.72 L5,16.26 L11,19.26 L11,11.72 Z M13,11.72 L13,19.26 L19,16.26 L19,8.72 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M14.1,15.1 L15.2,14 L16,14.8 L17.9,12.2 L19,13 L16.15,16.85 Z" />
+</vector>

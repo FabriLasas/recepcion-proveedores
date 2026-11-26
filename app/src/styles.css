@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  /* Android: el contenido no queda bajo la barra de estado ni la de gestos. */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 800;
+}
+
+/* Texto secundario: el gris oscuro de stone-500 (que da contraste sobre crema) se aclara en modo oscuro. */
+.dark .text-stone-500 {
+  color: #aea497;
+}
+
+/* Las cabeceras pegadas de las pantallas quedan debajo de la barra de sincronización cuando está visible. */
+.sticky.top-0 {
+  top: var(--aviso-alto, 0px);
+}
+
+/* Un toque se siente: el botón se hunde un poquito. */
+.tocable {
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+}
+.tocable:active {
+  transform: scale(0.97);
+}
+
+/* Entrada de pantallas y mensajes. */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.entrar {
+  animation: entrar 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sacudón del login cuando la clave está mal. */
+@keyframes sacudir {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.sacudir {
+  animation: sacudir 360ms ease-in-out;
+}
+
+/* Hojas inferiores y visor de imágenes. */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hoja-subir {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.hoja-fondo,
+.visor {
+  animation: aparecer 200ms ease-out both;
+}
+.hoja-panel {
+  animation: hoja-subir 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Recepción: la marca de un renglón hace un "pop" al cambiar, y el cartel de Deshacer muestra cuánto falta. */
+@keyframes marca-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.marca-pop {
+  animation: marca-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes barra-deshacer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.barra-deshacer {
+  transform-origin: left;
+  animation: barra-deshacer 4s linear both;
+}
+
+/* Globito de la campanita: un "pop" cada vez que cambia el número de avisos sin leer. */
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.badge-pop {
+  animation: badge-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* "Reducir movimiento" del sistema: sin animaciones ni transiciones. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tocable:active {
+    transform: none;
+  }
+}
